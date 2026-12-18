@@ -1,0 +1,6 @@
+[Unit]
+Description=Add IPv6 link-local peer routes for RTI Routing Service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /usr/local/sbin/link-local-routes.sh --apply

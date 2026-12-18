@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the IPv6 link-local route discovery periodically
+
+[Timer]
+OnActiveSec=10s
+OnUnitInactiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

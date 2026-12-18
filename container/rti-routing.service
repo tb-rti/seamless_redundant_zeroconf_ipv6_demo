@@ -1,0 +1,10 @@
+[Unit]
+Description=RTI Routing Service IPv6 bridge
+
+[Service]
+Type=simple
+ExecStart=/opt/rti.com/rti_connext_dds-7.7.0/bin/rtiroutingservice -cfgFile /etc/rti/bridge.xml -cfgName IPv6Bridge
+KillSignal=SIGINT
+
+[Install]
+WantedBy=multi-user.target

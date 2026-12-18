@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!--
+ (c) Copyright, Real-Time Innovations, 2013-2016.
+ All rights reserved.
+ No duplications, whole or partial, manual or electronic, may be made
+ without express written permission.  Any such copies, or
+ revisions thereof, must display this notice unaltered.
+ This code contains trade secrets of Real-Time Innovations, Inc.
+-->
+
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://community.rti.com/schema/7.7.0/rti_routing_service.xsd">
+
+<routing_service name="IPv6Bridge">
+        <domain_route name="SameDomain">
+            <participant name="Left">
+                <domain_id>0</domain_id>
+                <domain_participant_qos>
+                    <transport_builtin>
+                        <mask>UDPv6</mask>
+                    </transport_builtin>
+                    <discovery>
+                        <initial_peers><element>ff02::1</element></initial_peers>
+                        <multicast_receive_addresses>
+                            <element>ff02::1</element>
+                        </multicast_receive_addresses>
+                    </discovery>
+                </domain_participant_qos>
+            </participant>
+
+            <session name="Forward">
+                <auto_topic_route name="SquareLeftToRight">
+                    <publish_with_original_info>true</publish_with_original_info>
+                    <publish_with_original_timestamp>true</publish_with_original_timestamp>
+                    <input participant="Left">
+                        <allow_topic_name_filter>Square</allow_topic_name_filter>
+                    </input>
+                    <output participant="Left">
+                        <allow_topic_name_filter>Square</allow_topic_name_filter>
+                    </output>
+                </auto_topic_route>
+            </session>
+        </domain_route>
+    </routing_service>
+</dds>
+
